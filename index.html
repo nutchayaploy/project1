@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuest: ตะลุยด่านรหัสลำลองและผังงาน (ม.1)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <!-- Chart.js for Teacher Research Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div onclick="switchView('welcomeView')" class="flex items-center space-x-3 cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition">
+          <i class="fa-solid fa-code text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-black tracking-wider font-game bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
+            CODEQUEST
+          </h1>
+          <p class="text-[11px] text-slate-400 -mt-1 font-medium">รหัสลำลอง & ผังงาน ม.1</p>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <nav class="flex items-center space-x-2 sm:space-x-3">
+        <button onclick="switchView('welcomeView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <i class="fa-solid fa-house mr-1 sm:mr-1.5"></i> <span class="hidden sm:inline">หน้าแรก</span>
+        </button>
+        <button onclick="switchView('lessonView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <i class="fa-solid fa-book-open-reader mr-1 sm:mr-1.5 text-cyan-400"></i> <span class="hidden sm:inline">บทเรียน</span>
+        </button>
+        <button onclick="switchView('leaderboardView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <i class="fa-solid fa-trophy mr-1 sm:mr-1.5 text-amber-400"></i> <span class="hidden sm:inline">อันดับ</span>
+        </button>
+        <button onclick="switchView('adminView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-950/70 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/80 transition">
+          <i class="fa-solid fa-chart-pie mr-1 sm:mr-1.5"></i> สำหรับครู
+        </button>
+        
+        <!-- Sound Toggle -->
+        <button id="btnMute" onclick="toggleAudio()" title="เปิด/ปิดเสียง" class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition ml-1">
+          <i class="fa-solid fa-volume-high text-cyan-400"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-grow">
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 1: WELCOME & REGISTRATION                       -->
+    <!-- ---------------------------------------------------- -->
+    <section id="welcomeView" class="space-y-8 animate-fadeIn">
+      <!-- Hero Banner -->
+      <div class="glass-panel p-6 sm:p-10 rounded-3xl relative overflow-hidden text-center sm:text-left flex flex-col lg:flex-row items-center justify-between gap-8 border border-indigo-500/30">
+        <div class="space-y-4 max-w-xl z-10">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>สื่อนวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black leading-tight text-white">
+            พิชิตภารกิจ <br/>
+            <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-rose-400 bg-clip-text text-transparent font-game">
+              PSEUDOCODE & FLOWCHART
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            ผจญภัยในโลกแห่งตรรกะ เรียนรู้การเขียนรหัสลำลองและสัญลักษณ์ผังงานผ่านระบบ Gamification สะสมคะแนน ลุ้นคอมโบ และบันทึกผลงานสู่กระดานเกียรติยศ!
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2 justify-center sm:justify-start">
+            <div class="flex items-center space-x-1.5 text-xs text-slate-400">
+              <i class="fa-solid fa-circle-check text-emerald-400"></i>
+              <span>20 ข้อท้าทาย</span>
+            </div>
+            <div class="flex items-center space-x-1.5 text-xs text-slate-400">
+              <i class="fa-solid fa-heart text-rose-500"></i>
+              <span>ระบบ 3 พลังชีวิต</span>
+            </div>
+            <div class="flex items-center space-x-1.5 text-xs text-slate-400">
+              <i class="fa-solid fa-award text-amber-400"></i>
+              <span>มีเกียรติบัตรออนไลน์</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Registration Form Card -->
+        <div class="w-full max-w-md glass-panel-accent p-6 sm:p-8 rounded-3xl border border-cyan-500/30 shadow-2xl relative z-10">
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-400 text-2xl mb-3 shadow-lg shadow-cyan-500/20">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">ลงทะเบียนผู้เล่น</h3>
+            <p class="text-xs text-slate-400 mt-1">กรอกข้อมูลเพื่อเริ่มเล่นและบันทึกคะแนน</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                <i class="fa-solid fa-user-astronaut text-indigo-400 mr-1.5"></i> ชื่อ - นามสกุล นักเรียน <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="studentName" placeholder="เช่น ด.ช. กิตติศักดิ์ เจริญดี" class="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-sm transition" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <i class="fa-solid fa-school text-cyan-400 mr-1.5"></i> ห้อง / ชั้น
+                </label>
+                <input type="text" id="studentRoom" placeholder="เช่น ม.1/1" value="ม.1/1" class="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-sm transition text-center" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <i class="fa-solid fa-hashtag text-rose-400 mr-1.5"></i> เลขที่
+                </label>
+                <input type="text" id="studentNo" placeholder="เช่น 15" class="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-sm transition text-center" />
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <button onclick="startQuest()" class="w-full py-3.5 rounded-xl font-bold btn-glow-primary text-white text-base shadow-lg transition flex items-center justify-center space-x-2">
+                <span>เริ่มตะลุยด่าน 20 ข้อ</span>
+                <i class="fa-solid fa-rocket"></i>
+              </button>
+
+              <button onclick="switchView('lessonView')" class="w-full py-3 rounded-xl font-semibold bg-slate-800/80 hover:bg-slate-700 text-cyan-300 hover:text-white text-sm border border-slate-700 transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-book-open"></i>
+                <span>อ่านบทเรียนสรุปก่อนเริ่ม</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel p-5 rounded-2xl border border-indigo-500/20 hover:border-indigo-500/50 transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-3 text-lg">
+            <i class="fa-solid fa-list-ol"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">รหัสลำลอง (Pseudocode)</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">การเขียนบรรยายขั้นตอนการทำงานอย่างเป็นลำดับด้วยภาษาธรรมชาติที่กระชับและชัดเจน</p>
+        </div>
+
+        <div class="glass-panel p-5 rounded-2xl border border-cyan-500/20 hover:border-cyan-500/50 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-3 text-lg">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">ผังงาน (Flowchart)</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">แผนภาพแสดงลำดับขั้นตอนการทำงานด้วยรูปทรงเรขาคณิตมาตรฐาน ANSI / ISO</p>
+        </div>
+
+        <div class="glass-panel p-5 rounded-2xl border border-rose-500/20 hover:border-rose-500/50 transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-3 text-lg">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Gamification Quest</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">ท้าทายกับโจทย์ตรรกะ 20 ข้อ สะสมคอมโบ ชนะด่าน รับเกียรติบัตร และติดอันดับท็อป</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 2: INTERACTIVE LESSONS                          -->
+    <!-- ---------------------------------------------------- -->
+    <section id="lessonView" class="hidden space-y-6 animate-fadeIn">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel p-5 rounded-2xl">
+        <div>
+          <h2 class="text-2xl font-black text-white flex items-center">
+            <i class="fa-solid fa-graduation-cap text-cyan-400 mr-2"></i> ศูนย์การเรียนรู้รหัสลำลองและผังงาน
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">เนื้อหาแกนกลางกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (วิทยาการคำนวณ ม.1)</p>
+        </div>
+
+        <!-- Lesson Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button id="btnTabPseudo" onclick="showLessonTab('pseudocode')" class="px-5 py-2.5 rounded-xl font-bold bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 transition text-xs sm:text-sm">
+            1. รหัสลำลอง
+          </button>
+          <button id="btnTabFlow" onclick="showLessonTab('flowchart')" class="px-5 py-2.5 rounded-xl font-medium bg-slate-800 text-slate-400 hover:text-white transition text-xs sm:text-sm">
+            2. สัญลักษณ์ผังงาน
+          </button>
+          <button id="btnTabStruct" onclick="showLessonTab('structure')" class="px-5 py-2.5 rounded-xl font-medium bg-slate-800 text-slate-400 hover:text-white transition text-xs sm:text-sm">
+            3. โครงสร้างผังงาน
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1 CONTENT: PSEUDOCODE -->
+      <div id="lessonPseudoContent" class="space-y-6">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl space-y-5 border border-indigo-500/30">
+          <div class="border-b border-slate-800 pb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-xs font-bold uppercase">Topic 1</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">รหัสลำลอง (Pseudocode) คืออะไร?</h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              <strong>รหัสลำลอง (Pseudocode)</strong> คือ การเขียนบรรยายขั้นตอนวิธี (Algorithm) การทำงานหรือการแก้ปัญหา โดยใช้ถ้อยคำภาษาธรรมชาติ (เช่น ภาษาไทย หรือ ภาษาอังกฤษ) ที่กระชับ กะทัดรัด และเป็นลำดับขั้นตอน โดยไม่ต้องกังวลเรื่องไวยากรณ์ของภาษาคอมพิวเตอร์ (Syntax)
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <h4 class="font-bold text-indigo-300 text-sm flex items-center">
+                <i class="fa-solid fa-star text-amber-400 mr-2"></i> หลักการเขียนรหัสลำลองที่ดี
+              </h4>
+              <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                <li>ใช้ภาษาที่เข้าใจง่าย กระชับ ตรงประเด็น</li>
+                <li>เขียนทีละ 1 ขั้นตอนต่อ 1 บรรทัด</li>
+                <li>ใช้การย่อหน้า (Indentation) เพื่อแสดงขอบเขตเงื่อนไขหรือการวนซ้ำ</li>
+                <li>มักใช้คำสำคัญมาตรฐาน เช่น <code class="text-cyan-300 bg-slate-800 px-1 py-0.5 rounded">START</code>, <code class="text-cyan-300 bg-slate-800 px-1 py-0.5 rounded">INPUT</code>, <code class="text-cyan-300 bg-slate-800 px-1 py-0.5 rounded">IF-THEN-ELSE</code>, <code class="text-cyan-300 bg-slate-800 px-1 py-0.5 rounded">WHILE</code>, <code class="text-cyan-300 bg-slate-800 px-1 py-0.5 rounded">END</code></li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 space-y-3">
+              <h4 class="font-bold text-cyan-300 text-sm flex items-center">
+                <i class="fa-solid fa-laptop-code text-cyan-400 mr-2"></i> ตัวอย่าง: การคำนวณผลการสอบ (ม.1)
+              </h4>
+              <div class="p-3.5 rounded-xl bg-slate-950 font-mono text-xs text-emerald-400 leading-relaxed border border-slate-800">
+                1. เริ่มต้น (START)<br/>
+                2. รับค่าคะแนนสอบ (INPUT score)<br/>
+                3. ถ้า score >= 50 แล้ว<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;แสดงผล "ผ่านเกณฑ์ (PASS)"<br/>
+                &nbsp;&nbsp;&nbsp;มิฉะนั้น<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;แสดงผล "ไม่ผ่านเกณฑ์ (FAIL)"<br/>
+                4. สิ้นสุด (END)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 CONTENT: FLOWCHART SYMBOLS -->
+      <div id="lessonFlowContent" class="hidden space-y-6">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 border border-cyan-500/30">
+          <div class="border-b border-slate-800 pb-4">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">Topic 2</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">สัญลักษณ์ผังงานมาตรฐาน (ANSI / ISO Flowchart)</h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              <strong>ผังงาน (Flowchart)</strong> คือ การใช้รูปภาพสัญลักษณ์เรขาคณิตเชื่อมโยงด้วยเส้นลูกศรเพื่อแสดงลำดับขั้นตอนการทำงานของโปรแกรมอย่างเป็นสากล
+            </p>
+          </div>
+
+          <!-- Symbols Grid with Visual SVGs -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 1. Start/End -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <rect x="5" y="5" width="110" height="40" rx="20" ry="20" fill="#4f46e5" stroke="#818cf8" stroke-width="2"/>
+                <text x="60" y="30" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Start / End</text>
+              </svg>
+              <div>
+                <h4 class="font-bold text-indigo-300 text-sm">จุดเริ่มต้น / สิ้นสุด (Terminal)</h4>
+                <p class="text-xs text-slate-400 mt-1">ใช้ระบุจุดเริ่มต้นและจุดสิ้นสุดของโปรแกรมหรือผังงาน</p>
+              </div>
+            </div>
+
+            <!-- 2. Process -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <rect x="5" y="5" width="110" height="40" rx="2" ry="2" fill="#0891b2" stroke="#22d3ee" stroke-width="2"/>
+                <text x="60" y="30" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Process</text>
+              </svg>
+              <div>
+                <h4 class="font-bold text-cyan-300 text-sm">การประมวลผล (Process)</h4>
+                <p class="text-xs text-slate-400 mt-1">ใช้สำหรับการคำนวณ ประมวลผล หรือกำหนดค่าตัวแปร</p>
+              </div>
+            </div>
+
+            <!-- 3. Input/Output -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <polygon points="20,5 115,5 100,45 5,45" fill="#059669" stroke="#34d399" stroke-width="2"/>
+                <text x="60" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Input / Output</text>
+              </svg>
+              <div>
+                <h4 class="font-bold text-emerald-300 text-sm">รับหรือแสดงผล (I/O)</h4>
+                <p class="text-xs text-slate-400 mt-1">การรับค่าข้อมูลเข้า หรือแสดงผลข้อมูลทั่วไปโดยไม่ระบุอุปกรณ์</p>
+              </div>
+            </div>
+
+            <!-- 4. Decision -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <polygon points="60,3 115,25 60,47 5,25" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
+                <text x="60" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Decision</text>
+              </svg>
+              <div>
+                <h4 class="font-bold text-amber-300 text-sm">การตัดสินใจ (Decision)</h4>
+                <p class="text-xs text-slate-400 mt-1">การเปรียบเทียบเงื่อนไข จะมีเส้นทางออกอย่างน้อย 2 ทาง (จริง/เท็จ)</p>
+              </div>
+            </div>
+
+            <!-- 5. Connector -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <circle cx="60" cy="25" r="18" fill="#e11d48" stroke="#fb7185" stroke-width="2"/>
+                <text x="60" y="29" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">A</text>
+              </svg>
+              <div>
+                <h4 class="font-bold text-rose-300 text-sm">จุดเชื่อมต่อ (Connector)</h4>
+                <p class="text-xs text-slate-400 mt-1">จุดเชื่อมต่อเส้นการทำงานในหน้าเดียวกัน ไม่ให้เส้นทับซ้อน</p>
+              </div>
+            </div>
+
+            <!-- 6. Flowline -->
+            <div class="flow-symbol-card glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col items-center text-center space-y-3">
+              <svg width="120" height="50" viewBox="0 0 120 50">
+                <line x1="20" y1="25" x2="90" y2="25" stroke="#38bdf8" stroke-width="3"/>
+                <polygon points="90,18 105,25 90,32" fill="#38bdf8"/>
+              </svg>
+              <div>
+                <h4 class="font-bold text-sky-300 text-sm">ทิศทางการไหล (Flowline)</h4>
+                <p class="text-xs text-slate-400 mt-1">เส้นลูกศรแสดงทิศทางการทำงานของโปรแกรม</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 CONTENT: STRUCTURES -->
+      <div id="lessonStructContent" class="hidden space-y-6">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 border border-rose-500/30">
+          <div class="border-b border-slate-800 pb-4">
+            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold uppercase">Topic 3</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">โครงสร้างควบคุม 3 รูปแบบในผังงาน</h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              การเขียนผังงานเพื่อแก้ปัญหาในคอมพิวเตอร์ประกอบด้วย 3 โครงสร้างพื้นฐานหลัก
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Sequence -->
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm">1</div>
+              <h4 class="font-bold text-indigo-300 text-base">แบบเรียงลำดับ (Sequential)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                ทำงานเรียงลำดับจากบนลงล่างทีละคำสั่งตามลำดับ ไม่มีเงื่อนไขหรือการกระโดดข้าม (เช่น การต้มบะหมี่, การคำนวณพื้นที่)
+              </p>
+            </div>
+
+            <!-- Selection -->
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">2</div>
+              <h4 class="font-bold text-amber-300 text-base">แบบทางเลือก (Selection)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                มีการตรวจสอบเงื่อนไข ถ้าเงื่อนไขเป็นจริงทำอย่างหนึ่ง ถ้าเป็นเท็จทำอีกอย่างหนึ่ง (เช่น ตรวจคะแนนสอบผ่าน/ตก)
+              </p>
+            </div>
+
+            <!-- Iteration -->
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-sm">3</div>
+              <h4 class="font-bold text-rose-300 text-base">แบบทำซ้ำ (Iteration/Loop)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                ทำงานชุดเดิมซ้ำๆ ตามจำนวนรอบที่กำหนด หรือจนกว่าเงื่อนไขจะเป็นไปตามที่ตั้งไว้ (เช่น การวิ่งรอบสนาม 5 รอบ)
+              </p>
+            </div>
+          </div>
+
+          <div class="text-center pt-4">
+            <button onclick="switchView('welcomeView')" class="px-8 py-3 rounded-xl font-bold btn-glow-primary text-white text-sm shadow-lg">
+              พร้อมแล้ว! ไปเริ่มทำแบบทดสอบ 20 ข้อ <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 3: GAMIFIED QUIZ QUEST (20 Questions)           -->
+    <!-- ---------------------------------------------------- -->
+    <section id="quizView" class="hidden space-y-6 animate-fadeIn">
+      <!-- Game HUD / Status Header -->
+      <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
+        <!-- Student Info -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600/30 border border-indigo-400/40 flex items-center justify-center text-indigo-400 text-lg">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </div>
+          <div>
+            <div id="hudStudentName" class="text-sm font-bold text-white">ผู้เล่น</div>
+            <div class="flex items-center space-x-2 text-xs text-slate-400">
+              <span id="qProgress" class="font-game text-indigo-300">1 / 20</span>
+              <span>•</span>
+              <span id="gameTimer" class="font-game text-cyan-300">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HP Hearts -->
+        <div class="flex items-center space-x-2 bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-800">
+          <span class="text-xs font-semibold text-slate-400 mr-1">HP:</span>
+          <div id="hpContainer" class="flex items-center space-x-1.5">
+            <!-- Hearts rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Combo Streak & Score -->
+        <div class="flex items-center space-x-4">
+          <div class="text-right">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">Streak</span>
+            <span id="gameStreak" class="font-game font-black text-cyan-400 text-sm">x0</span>
+          </div>
+          <div class="bg-indigo-950/70 border border-indigo-500/40 px-4 py-1.5 rounded-xl text-right">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">Score</span>
+            <span id="gameScore" class="font-game font-black text-amber-400 text-lg">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+        <div id="progressBarFill" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-300" style="width: 5%;"></div>
+      </div>
+
+      <!-- Quiz Main Card -->
+      <div id="quizCard" class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-700/80 space-y-6 relative shadow-2xl">
+        <!-- Question Category Tag -->
+        <div class="flex items-center justify-between">
+          <span id="qCategory" class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+            หมวดหมู่คำถาม
+          </span>
+          <span class="text-xs text-slate-400">เลือกคำตอบที่ถูกต้องที่สุด 1 ข้อ</span>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="qText" class="text-lg sm:text-xl font-bold text-white leading-relaxed whitespace-pre-line">
+          กำลังโหลดคำถาม...
+        </h3>
+
+        <!-- Options Container -->
+        <div id="optionsContainer" class="space-y-3 pt-2">
+          <!-- Option Buttons Rendered Dynamically -->
+        </div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="feedbackBox" class="hidden">
+          <h4 id="feedbackTitle" class="font-bold text-sm flex items-center mb-1"></h4>
+          <p id="feedbackText" class="text-xs leading-relaxed"></p>
+        </div>
+
+        <!-- Next / Action Button -->
+        <div class="pt-2">
+          <button id="btnNextQuestion" onclick="nextQuestion()" class="hidden w-full py-3.5 rounded-xl font-bold btn-glow-primary text-white shadow-lg transition text-center">
+            ข้อถัดไป <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 4: RESULT & MISSION SUMMARY                     -->
+    <!-- ---------------------------------------------------- -->
+    <section id="resultView" class="hidden space-y-6 animate-fadeIn">
+      <div class="glass-panel p-6 sm:p-10 rounded-3xl border border-indigo-500/30 text-center space-y-6 relative overflow-hidden">
+        <!-- Badge -->
+        <div id="resBadge" class="w-24 h-24 mx-auto rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-400 text-4xl shadow-lg shadow-amber-500/30 animate-float">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <div>
+          <h2 id="resBadgeTitle" class="text-2xl sm:text-3xl font-black text-white">ภารกิจสำเร็จ!</h2>
+          <p id="resStudentName" class="text-lg font-bold text-cyan-300 mt-1">ชื่อนักเรียน</p>
+          <p id="resStudentInfo" class="text-xs text-slate-400">ชั้น ม.1/1 | เลขที่ 1</p>
+        </div>
+
+        <!-- Stat Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto pt-2">
+          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">คะแนนเกม</span>
+            <span id="resScore" class="text-2xl font-black text-amber-400 font-game">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">ตอบถูก</span>
+            <span id="resCorrect" class="text-2xl font-black text-emerald-400 font-game">0 / 20</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">ร้อยละ</span>
+            <span id="resPercent" class="text-2xl font-black text-indigo-400 font-game">0%</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">เวลาที่ใช้</span>
+            <span id="resTime" class="text-sm font-bold text-cyan-300 pt-1 block font-game">00:00</span>
+          </div>
+        </div>
+
+        <!-- Cloud Sync Status -->
+        <div id="syncStatus" class="text-center">
+          <span class="text-slate-400 text-xs"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังบันทึกคะแนน...</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btnCert" onclick="openCertificateModal()" class="px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm shadow-lg shadow-amber-500/20 transition flex items-center space-x-2">
+            <i class="fa-solid fa-award"></i>
+            <span>รับเกียรติบัตรออนไลน์</span>
+          </button>
+
+          <button onclick="switchView('welcomeView')" class="px-6 py-3 rounded-xl font-bold btn-glow-primary text-white text-sm shadow-lg transition flex items-center space-x-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>เล่นใหม่อีกครั้ง</span>
+          </button>
+
+          <button onclick="switchView('leaderboardView')" class="px-6 py-3 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white text-sm border border-slate-700 transition flex items-center space-x-2">
+            <i class="fa-solid fa-trophy"></i>
+            <span>ดูตารางอันดับ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Section -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center">
+          <i class="fa-solid fa-clipboard-check text-indigo-400 mr-2"></i> เฉลยและทบทวนคำตอบครบ 20 ข้อ
+        </h3>
+        <div id="reviewList" class="space-y-3">
+          <!-- Dynamic Answer Review -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 5: LEADERBOARD                                  -->
+    <!-- ---------------------------------------------------- -->
+    <section id="leaderboardView" class="hidden space-y-6 animate-fadeIn">
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div class="text-center sm:text-left">
+            <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center justify-center sm:justify-start">
+              <i class="fa-solid fa-trophy text-amber-400 mr-3 animate-float"></i> กระดานเกียรติยศ (Leaderboard)
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">อันดับคะแนนสูงสุดของยอดนักแก้ปัญหา ม.1 แบบ Real-time</p>
+          </div>
+
+          <button onclick="loadLeaderboard()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-rotate"></i>
+            <span>รีเฟรชอันดับ</span>
+          </button>
+        </div>
+
+        <!-- Leaderboard Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase font-game">
+                <th class="py-3 px-4 text-center w-16">อันดับ</th>
+                <th class="py-3 px-4">ชื่อ - นามสกุล</th>
+                <th class="py-3 px-4 text-center">ห้อง</th>
+                <th class="py-3 px-4 text-center">คะแนน</th>
+                <th class="py-3 px-4 text-center">เวลา</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- VIEW 6: TEACHER & RESEARCH DASHBOARD (Admin)         -->
+    <!-- ---------------------------------------------------- -->
+    <section id="adminView" class="hidden space-y-6 animate-fadeIn">
+      
+      <!-- Login Prompt Form -->
+      <div id="adminLoginForm" class="max-w-md mx-auto glass-panel-accent p-8 rounded-3xl border border-indigo-500/30 space-y-6 text-center shadow-2xl">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-400 text-2xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-white">ระบบจัดการและวิจัยในชั้นเรียน</h2>
+          <p class="text-xs text-slate-400 mt-1">สำหรับครูผู้สอนวิชาวิทยาการคำนวณ</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <input type="password" id="adminPasswordInput" placeholder="กรอกรหัสผ่านครูผู้สอน..." class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 text-center font-mono" />
+          </div>
+          <button onclick="handleAdminLogin()" class="w-full py-3.5 rounded-xl font-bold btn-glow-primary text-white shadow-lg transition">
+            เข้าสู่ระบบ Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Content (Visible after login) -->
+      <div id="adminContent" class="hidden space-y-6">
+        
+        <!-- Header & Config Bar -->
+        <div class="glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-white flex items-center">
+              <i class="fa-solid fa-chart-line text-indigo-400 mr-2"></i> สรุปผลสัมฤทธิ์และข้อมูลวิจัยในชั้นเรียน (CAR)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">เรื่อง: การเขียนรหัสลำลองและผังงาน นักเรียนชั้นมัธยมศึกษาปีที่ 1</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="generateMockData()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ข้อมูลตัวอย่าง
+            </button>
+            <button id="btnSyncAdmin" onclick="loadTeacherAnalytics()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 transition">
+              <i class="fa-solid fa-rotate mr-1"></i> ซิงค์ข้อมูลล่าสุด
+            </button>
+            <button onclick="exportDataToCSV()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 transition">
+              <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+            </button>
+            <button onclick="printResearchReport()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-300 border border-cyan-500/40 transition">
+              <i class="fa-solid fa-print mr-1"></i> พิมพ์รายงานวิจัย
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Sheets API Configuration Box -->
+        <div class="glass-panel p-4 rounded-2xl border border-indigo-500/20 flex flex-col md:flex-row items-center gap-3 text-xs">
+          <div class="font-bold text-slate-300 flex items-center flex-shrink-0">
+            <i class="fa-solid fa-link text-cyan-400 mr-2"></i> Google Apps Script Web App URL:
+          </div>
+          <input type="text" id="gasUrlInput" placeholder="วาง URL ที่ได้จาก New Deployment (Web App) ของ Google Apps Script ที่นี่..." class="flex-grow w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 focus:outline-none focus:border-cyan-400 font-mono text-[11px]" />
+          <button onclick="saveGasUrl()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition flex-shrink-0">
+            บันทึก URL
+          </button>
+          <a href="https://docs.google.com/spreadsheets/d/1KloYoJ_MgX7EkuhF8xsospp0JTXZ8dmz4DK5k5d3LVI/edit?usp=sharing" target="_blank" class="px-3 py-2 rounded-lg bg-emerald-950 border border-emerald-500/30 text-emerald-300 hover:text-white transition flex-shrink-0 flex items-center space-x-1">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>เปิด Google Sheet</span>
+          </a>
+        </div>
+
+        <!-- Research Statistical Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">จำนวนผู้เรียนทั้งหมด (N)</span>
+            <span id="statTotalStudents" class="text-2xl sm:text-3xl font-black text-cyan-400 font-game mt-1 block">0</span>
+            <span class="text-[11px] text-slate-500">คน</span>
+          </div>
+
+          <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">คะแนนเฉลี่ย (Mean : x̄)</span>
+            <span id="statMean" class="text-2xl sm:text-3xl font-black text-amber-400 font-game mt-1 block">0.00</span>
+            <span class="text-[11px] text-slate-500">จากคะแนนเต็ม 20</span>
+          </div>
+
+          <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">ส่วนเบี่ยงเบนมาตรฐาน (S.D.)</span>
+            <span id="statSD" class="text-2xl sm:text-3xl font-black text-indigo-400 font-game mt-1 block">0.00</span>
+            <span class="text-[11px] text-slate-500">ความกระจายของคะแนน</span>
+          </div>
+
+          <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+            <span class="text-xs text-slate-400 block font-medium">อัตราผ่านเกณฑ์ (>= 70%)</span>
+            <span id="statPassRate" class="text-2xl sm:text-3xl font-black text-emerald-400 font-game mt-1 block">0%</span>
+            <span id="statMaxMin" class="text-[11px] text-slate-500">สูงสุด: - | ต่ำสุด: -</span>
+          </div>
+        </div>
+
+        <!-- Research Analysis: Score Distribution Chart & Item Analysis -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Chart -->
+          <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800 space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center">
+              <i class="fa-solid fa-chart-simple text-cyan-400 mr-2"></i> การกระจายตัวของระดับคะแนน
+            </h3>
+            <div class="h-64 relative">
+              <canvas id="scoreChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Item Analysis: Frequently Missed Questions -->
+          <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center">
+                <i class="fa-solid fa-triangle-exclamation text-rose-400 mr-2"></i> ข้อที่นักเรียนตอบผิดบ่อยที่สุด 5 อันดับแรก
+              </h3>
+              <span class="text-[11px] text-slate-400">วิเคราะห์จุดบกพร่อง</span>
+            </div>
+
+            <div id="missedQuestionsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Data Table -->
+        <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <h3 class="text-sm font-bold text-white flex items-center">
+              <i class="fa-solid fa-table-list text-indigo-400 mr-2"></i> ตารางบันทึกผลคะแนนรายบุคคล
+            </h3>
+            <span class="text-xs text-slate-400">เรียงตามการส่งผลงาน</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase font-game">
+                  <th class="py-3 px-3 text-center w-12">#</th>
+                  <th class="py-3 px-3">ชื่อ - นามสกุล</th>
+                  <th class="py-3 px-3 text-center">ห้อง/เลขที่</th>
+                  <th class="py-3 px-3 text-center">คะแนน</th>
+                  <th class="py-3 px-3 text-center">ผลการประเมิน</th>
+                  <th class="py-3 px-3 text-center">เวลา</th>
+                  <th class="py-3 px-3">ข้อที่ตอบผิด</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <!-- Dynamically rendered rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CERTIFICATE MODAL ================= -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white text-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl relative certificate-frame">
+      <!-- Close Button (Not printed) -->
+      <button onclick="closeCertificateModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl print:hidden">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Certificate Design Content -->
+      <div class="text-center space-y-4 py-2 border-4 border-double border-indigo-700 p-6 rounded-2xl">
+        <div class="w-16 h-16 mx-auto rounded-full bg-indigo-50 border-2 border-indigo-600 flex items-center justify-center text-indigo-600 text-2xl shadow-inner">
+          <i class="fa-solid fa-award"></i>
+        </div>
+
+        <div>
+          <h2 class="text-xs uppercase tracking-widest text-indigo-600 font-black">เกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</h2>
+          <h1 id="certName" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2 font-serif">เด็กชาย สมชาย ใจดี</h1>
+          <p id="certInfo" class="text-xs text-slate-600 font-medium mt-1">ชั้นมัธยมศึกษาปีที่ 1/1 เลขที่ 1</p>
+        </div>
+
+        <p class="text-xs text-slate-700 max-w-lg mx-auto leading-relaxed">
+          ได้ผ่านการทดสอบและประเมินผลสัมฤทธิ์ทางการเรียนรู้นวัตกรรม Gamification เรื่อง <br/>
+          <strong class="text-indigo-900 font-bold">"การเขียนรหัสลำลอง (Pseudocode) และผังงาน (Flowchart)"</strong><br/>
+          กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (วิทยาการคำนวณ)
+        </p>
+
+        <div class="py-2">
+          <span id="certScoreText" class="inline-block px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs">
+            ได้คะแนน 18 / 20 คะแนน (90%)
+          </span>
+        </div>
+
+        <div class="pt-4 flex items-end justify-between px-6 text-xs text-slate-600">
+          <div class="text-left">
+            <p id="certDate">ให้ไว้ ณ วันที่ 20 สิงหาคม 2569</p>
+            <p class="text-[10px] text-slate-400">CodeQuest Online Academy</p>
+          </div>
+          <div class="text-center">
+            <div class="w-32 border-b border-slate-400 mx-auto mb-1"></div>
+            <p class="font-bold text-slate-800">ครูผู้สอนวิชาวิทยาการคำนวณ</p>
+            <p class="text-[10px] text-slate-500">ผู้ประเมินผลการเรียนรู้</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons (Print / Close) -->
+      <div class="mt-6 flex items-center justify-end space-x-3 print:hidden">
+        <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+          ปิดหน้าต่าง
+        </button>
+        <button onclick="printCertificate()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-500/30 transition flex items-center space-x-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>พิมพ์เกียรติบัตร (PDF)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="glass-panel border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 CodeQuest: นวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</p>
+      <p class="flex items-center space-x-1">
+        <span>Designed for Grade 7 Computing Science</span>
+        <span>•</span>
+        <span class="text-indigo-400 font-semibold">Teacher Action Research</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
