@@ -26,14 +26,12 @@
   <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div onclick="switchView('welcomeView')" class="flex items-center space-x-3 cursor-pointer group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition">
-          <i class="fa-solid fa-code text-white text-lg"></i>
-        </div>
+        <img src="logo.jpg" alt="โรงเรียนปทุมคงคา" class="w-10 h-10 rounded-xl object-cover border border-cyan-400/40 shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition" />
         <div>
           <h1 class="text-lg font-black tracking-wider font-game bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
             CODEQUEST
           </h1>
-          <p class="text-[11px] text-slate-400 -mt-1 font-medium">รหัสลำลอง & ผังงาน ม.1</p>
+          <p class="text-[11px] text-slate-400 -mt-1 font-medium">รหัสลำลอง & ผังงาน ม.1 • ร.ร.ปทุมคงคา</p>
         </div>
       </div>
 
@@ -70,9 +68,15 @@
       <!-- Hero Banner -->
       <div class="glass-panel p-6 sm:p-10 rounded-3xl relative overflow-hidden text-center sm:text-left flex flex-col lg:flex-row items-center justify-between gap-8 border border-indigo-500/30">
         <div class="space-y-4 max-w-xl z-10">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>สื่อนวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>สื่อนวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</span>
+            </div>
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium">
+              <img src="logo.jpg" alt="Logo" class="w-4 h-4 rounded-full object-cover border border-cyan-400/60" />
+              <span>จัดทำโดย <strong>นางสาวณัฐชยา ชลวิถี</strong> โรงเรียนปทุมคงคา</span>
+            </div>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black leading-tight text-white">
             พิชิตภารกิจ <br/>
@@ -603,11 +607,16 @@
         
         <!-- Header & Config Bar -->
         <div class="glass-panel p-5 rounded-2xl border border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-black text-white flex items-center">
-              <i class="fa-solid fa-chart-line text-indigo-400 mr-2"></i> สรุปผลสัมฤทธิ์และข้อมูลวิจัยในชั้นเรียน (CAR)
-            </h2>
-            <p class="text-xs text-slate-400 mt-0.5">เรื่อง: การเขียนรหัสลำลองและผังงาน นักเรียนชั้นมัธยมศึกษาปีที่ 1</p>
+          <div class="flex items-center space-x-3">
+            <img src="logo.jpg" alt="โรงเรียนปทุมคงคา" class="w-12 h-12 rounded-xl object-cover border border-indigo-400/50 shadow-md flex-shrink-0" />
+            <div>
+              <h2 class="text-xl font-black text-white flex items-center">
+                <i class="fa-solid fa-chart-line text-indigo-400 mr-2"></i> สรุปผลสัมฤทธิ์และข้อมูลวิจัยในชั้นเรียน (CAR)
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                เรื่อง: การเขียนรหัสลำลองและผังงาน ม.1 • <strong>ผู้วิจัย: นางสาวณัฐชยา ชลวิถี</strong> โรงเรียนปทุมคงคา
+              </p>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -738,9 +747,10 @@
 
       <!-- Certificate Design Content -->
       <div class="text-center space-y-4 py-2 border-4 border-double border-indigo-700 p-6 rounded-2xl">
-        <div class="w-16 h-16 mx-auto rounded-full bg-indigo-50 border-2 border-indigo-600 flex items-center justify-center text-indigo-600 text-2xl shadow-inner">
-          <i class="fa-solid fa-award"></i>
+        <div class="flex items-center justify-center space-x-3 mb-1">
+          <img src="logo.jpg" alt="โรงเรียนปทุมคงคา" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-600 shadow-md" />
         </div>
+        <p class="text-[11px] font-bold text-indigo-700 uppercase tracking-wider">โรงเรียนปทุมคงคา</p>
 
         <div>
           <h2 class="text-xs uppercase tracking-widest text-indigo-600 font-black">เกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</h2>
@@ -763,12 +773,12 @@
         <div class="pt-4 flex items-end justify-between px-6 text-xs text-slate-600">
           <div class="text-left">
             <p id="certDate">ให้ไว้ ณ วันที่ 20 สิงหาคม 2569</p>
-            <p class="text-[10px] text-slate-400">CodeQuest Online Academy</p>
+            <p class="text-[10px] text-slate-400">CodeQuest Online Academy • ร.ร.ปทุมคงคา</p>
           </div>
           <div class="text-center">
-            <div class="w-32 border-b border-slate-400 mx-auto mb-1"></div>
-            <p class="font-bold text-slate-800">ครูผู้สอนวิชาวิทยาการคำนวณ</p>
-            <p class="text-[10px] text-slate-500">ผู้ประเมินผลการเรียนรู้</p>
+            <div class="w-36 border-b border-slate-400 mx-auto mb-1"></div>
+            <p class="font-bold text-slate-800">นางสาวณัฐชยา ชลวิถี</p>
+            <p class="text-[10px] text-slate-500">ครูผู้สอนวิชาวิทยาการคำนวณ โรงเรียนปทุมคงคา</p>
           </div>
         </div>
       </div>
@@ -788,10 +798,13 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="glass-panel border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p>© 2026 CodeQuest: นวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</p>
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5">
+        <img src="logo.jpg" alt="โรงเรียนปทุมคงคา" class="w-6 h-6 rounded-full object-cover border border-slate-700" />
+        <p>© 2026 CodeQuest • จัดทำโดย <strong>นางสาวณัฐชยา ชลวิถี</strong> โรงเรียนปทุมคงคา</p>
+      </div>
       <p class="flex items-center space-x-1">
-        <span>Designed for Grade 7 Computing Science</span>
+        <span>นวัตกรรมการเรียนรู้ วิทยาการคำนวณ ม.1</span>
         <span>•</span>
         <span class="text-indigo-400 font-semibold">Teacher Action Research</span>
       </p>
