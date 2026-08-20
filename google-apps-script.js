@@ -1,11 +1,11 @@
 /**
  * ==============================================================================
  * Google Apps Script (GAS) สำหรับระบบ CodeQuest: รหัสลำลองและผังงาน (ม.1)
- * ชีตเป้าหมาย: https://docs.google.com/spreadsheets/d/1KloYoJ_MgX7EkuhF8xsospp0JTXZ8dmz4DK5k5d3LVI/edit
+ * จัดทำโดย นางสาวณัฐชยา ชลวิถี โรงเรียนปทุมคงคา
  * ==============================================================================
  * 
  * วิธีติดตั้ง:
- * 1. เปิด Google Sheet ลิงก์ด้านบน
+ * 1. เปิด Google Sheet ที่คุณครูต้องการใช้บันทึกคะแนน
  * 2. ไปที่เมนู "ส่วนขยาย" (Extensions) -> "Apps Script"
  * 3. ลบโค้ดเดิมทั้งหมดออก แล้ววางโค้ดชุดนี้ลงไป
  * 4. กดปุ่ม "บันทึก" (รูปแผ่นดิสก์)
@@ -29,6 +29,7 @@ function setupSheet() {
   if (sheet.getLastRow() === 0) {
     const headers = [
       "วัน-เวลา", 
+      "ตัวละคร",
       "ชื่อ-นามสกุล", 
       "ห้อง/ชั้น", 
       "เลขที่", 
@@ -66,6 +67,7 @@ function doPost(e) {
     const timestamp = new Date();
     const formattedDate = Utilities.formatDate(timestamp, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
     
+    const avatar = data.avatar || "🐱";
     const name = data.name || "ไม่ระบุชื่อ";
     const room = data.room || "-";
     const no = data.no || "-";
@@ -79,6 +81,7 @@ function doPost(e) {
     
     sheet.appendRow([
       formattedDate,
+      avatar,
       name,
       room,
       no,
@@ -127,21 +130,21 @@ function doGet(e) {
       rows.push({
         id: i,
         timestamp: row[0],
-        name: row[1],
-        room: row[2],
-        no: row[3],
-        score: Number(row[4]),
-        maxScore: Number(row[5]),
-        percent: row[6],
-        timeSpent: Number(row[7]),
-        isPassed: row[8],
-        wrongQuestions: row[9],
-        answers: row[10]
+        avatar: row[1] || "🐱",
+        name: row[2],
+        room: row[3],
+        no: row[4],
+        score: Number(row[5]),
+        maxScore: Number(row[6]),
+        percent: row[7],
+        timeSpent: Number(row[8]),
+        isPassed: row[9],
+        wrongQuestions: row[10],
+        answers: row[11]
       });
     }
     
     if (action === "getLeaderboard") {
-      // เรียงตามคะแนนมากไปน้อย และเวลาใช้น้อยไปมาก
       rows.sort((a, b) => {
         if (b.score !== a.score) {
           return b.score - a.score;
@@ -149,7 +152,7 @@ function doGet(e) {
         return a.timeSpent - b.timeSpent;
       });
       
-      const topLeaderboard = rows.slice(0, 20); // 20 อันดับแรก
+      const topLeaderboard = rows.slice(0, 20);
       
       return ContentService.createTextOutput(JSON.stringify({
         status: "success",
@@ -157,7 +160,7 @@ function doGet(e) {
       })).setMimeType(ContentService.MimeType.JSON);
     }
     
-    // สำหรับ Teacher Dashboard (ดึงข้อมูลทั้งหมด)
+    // สำหรับ Teacher Dashboard
     return ContentService.createTextOutput(JSON.stringify({
       status: "success",
       totalStudents: rows.length,
